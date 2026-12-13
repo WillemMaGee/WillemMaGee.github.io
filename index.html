@@ -1,8 +1,159 @@
-<html>
+<!doctype html>
+<html lang="en">
   <head>
-    <title>Magee Lab</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f2f0e9" />
+    <title>Willem MaGee</title>
+    <style>
+      :root {
+        --ink: #171717;
+        --paper: #f2f0e9;
+        --accent: #ff3b18;
+      }
+
+      * { box-sizing: border-box; }
+
+      html, body { height: 100%; }
+
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: Arial, Helvetica, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      main {
+        min-height: 100%;
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+        padding: 22px;
+      }
+
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 2px solid var(--ink);
+        padding-bottom: 12px;
+      }
+
+      .brand {
+        font-size: clamp(13px, 1.2vw, 18px);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        text-transform: uppercase;
+      }
+
+      .mark {
+        width: 13px;
+        height: 13px;
+        background: var(--accent);
+        border-radius: 50%;
+      }
+
+      .hero {
+        display: flex;
+        align-items: flex-end;
+        padding: clamp(28px, 7vh, 90px) 0 24px;
+      }
+
+      h1 {
+        margin: 0;
+        max-width: 12ch;
+        font-size: clamp(66px, 12.8vw, 190px);
+        line-height: 0.78;
+        letter-spacing: -0.085em;
+        font-weight: 900;
+        text-transform: uppercase;
+      }
+
+      h1 span {
+        display: block;
+        color: var(--accent);
+      }
+
+      footer {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: end;
+        border-top: 2px solid var(--ink);
+        padding-top: 12px;
+        font-size: clamp(11px, 1vw, 14px);
+        font-weight: 800;
+        text-transform: uppercase;
+      }
+
+      nav {
+        display: flex;
+        gap: 24px;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+        border-bottom: 1px solid transparent;
+      }
+
+      a:hover, a:focus-visible {
+        border-bottom-color: currentColor;
+      }
+
+      a:focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 5px;
+      }
+
+      @media (max-width: 620px) {
+        main { padding: 16px; }
+
+        .hero { align-items: center; }
+
+        h1 {
+          font-size: clamp(58px, 18vw, 100px);
+          line-height: 0.82;
+        }
+
+        footer {
+          grid-template-columns: 1fr;
+          gap: 14px;
+        }
+
+        nav { flex-wrap: wrap; gap: 14px 20px; }
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        h1 span {
+          animation: enter 700ms cubic-bezier(.2,.75,.25,1) both;
+        }
+
+        @keyframes enter {
+          from { transform: translateY(24px); opacity: 0; }
+          to { transform: translateY(0); opacity: 1; }
+        }
+      }
+    </style>
   </head>
   <body>
-    <h1>It's Willeming Time</h1>
+    <main>
+      <header>
+        <div class="brand">Willem MaGee</div>
+        <div class="mark" aria-label="Signature color mark"></div>
+      </header>
+
+      <section class="hero" aria-label="Introduction">
+        <h1>Make <span>It Real.</span></h1>
+      </section>
+
+      <footer>
+        <nav aria-label="Social links">
+          <a href="mailto:mageewillem@gmail.com">Email</a>
+          <a href="https://www.linkedin.com/in/willemmagee" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a href="https://github.com/WillemMaGee" target="_blank" rel="noreferrer">GitHub</a>
+        </nav>
+        <div>Independent / 2026</div>
+      </footer>
+    </main>
   </body>
 </html>
